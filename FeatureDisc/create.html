@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create | FeatureDisc</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>FeatureDisc</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="create.html">Create</a>
+        <a href="create-handlebars.html">Create (Handlebars)</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+<main>
+    <h2>Create Your Song Catalogue</h2>
+    <p>Choose an artist and a song, then submit the form to add it to your catalogue.</p>
+    <form id="songForm" method="post">
+        <fieldset>
+            <legend>Add a Song</legend>
+            <label for="artistChoice">Artist:</label>
+            <select id="artistChoice" required>
+                <option value="">Choose an artist</option>
+            </select>
+            <label for="songChoice">Song:</label>
+            <select id="songChoice" required>
+                <option value="">Choose a song</option>
+            </select>
+            <button type="submit">Submit</button>
+        </fieldset>
+    </form>
+    <section id="catalogueSection" hidden>
+        <h3>Song Catalogue</h3>
+        <div id="songList"></div>
+    </section>
+</main>
+<script src="data/artists.js"></script>
+<script src="data/songs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

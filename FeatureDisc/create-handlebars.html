@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create (Handlebars) | FeatureDisc</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.4/dist/semantic.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+    <h1>FeatureDisc</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="create.html">Create</a>
+        <a href="create-handlebars.html">Create (Handlebars)</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+<main>
+    <h2>Create Your Song Catalogue (Handlebars)</h2>
+    <p>Choose an artist and a song, then submit the form to add it to your catalogue.</p>
+    <form id="songForm" method="post">
+        <fieldset>
+            <legend>Add a Song</legend>
+            <label for="artistChoice">Artist:</label>
+            <select id="artistChoice" required>
+                <option value="">Choose an artist</option>
+            </select>
+            <label for="songChoice">Song:</label>
+            <select id="songChoice" required>
+                <option value="">Choose a song</option>
+            </select>
+            <button type="submit">Submit</button>
+        </fieldset>
+    </form>
+    <section id="catalogueSection" hidden>
+        <h3>Song Catalogue</h3>
+        <div id="songList"></div>
+    </section>
+</main>
+<script src="data/artists.js"></script>
+<script src="data/songs.js"></script>
+<script src="data/artist-pictures.js"></script>
+<script src="video.js"></script>
+<script id="songs-template" type="text/x-handlebars-template">
+    {{#each this}}
+        <div class="songCard">
+            {{#if pictureFile}}
+                <img src="images/{{pictureFile}}" alt="{{artist}}" class="artistPicture"
+                     onmouseover="this.src='images/thumbnail/{{pictureFile}}'"
+                     onmouseout="this.src='images/{{pictureFile}}'">
+            {{/if}}
+            <h4>{{title}}</h4>
+            <p>Artist: {{artist}} | Genre: {{genre}} | Year: {{year}} | Region: {{regionText}}</p>
+            <button type="button" class="listenButton" onclick="toggleVideo('player-{{id}}', this, '{{videoId}}', 'Listen to Song')">Listen to Song</button>
+            <div class="videoPlayer" id="player-{{id}}" hidden></div>
+            <p class="videoFallback"><a href="https://www.youtube.com/watch?v={{videoId}}" target="_blank" rel="noopener">Open on YouTube</a></p>
+            <button type="button" onclick="deleteSong(Number('{{id}}'))">Delete</button>
+        </div>
+    {{/each}}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+<script src="handlebars-script.js"></script>
+</body>
+</html>
